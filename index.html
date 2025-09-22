@@ -203,7 +203,7 @@
     confirmPublish.addEventListener('click', ()=>{
       const name = document.getElementById('studentName').value || 'estudiante';
       const id = document.getElementById('studentId').value || '0000';
-      const fakeUrl = `https://entrega.univ.example/${encodeURIComponent(name)}-${encodeURIComponent(id)}`;
+      const fakeUrl = `https://palomin82.github.io/computoNube/`;
       pubText.innerHTML = `¡Publicado! URL de entrega (simulada): <br><a href="${fakeUrl}" target="_blank">${fakeUrl}</a>`;
       confirmPublish.style.display='none';
       closeModal.textContent='Cerrar';
