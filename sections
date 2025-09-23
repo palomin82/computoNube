@@ -1,25 +1,8 @@
 <section class="card">
-  <h2>Contenido del proyecto</h2>
-  <p class="muted">Edita los textos debajo para ajustar a tu trabajo.</p>
-  <h3>Resumen</h3>
-  <p id="summary">Breve descripción: Esta página muestra un análisis comparativo básico entre proveedores de nube y una explicación sobre virtualización.</p>
-  <h3>Virtualización</h3>
-  <p id="virtualization">La virtualización permite ejecutar múltiples entornos aislados sobre un único hardware físico mediante hipervisores o contenedores. En servicios cloud, la virtualización es fundamental para la escalabilidad y aislamiento de recursos.</p>
-  <h3>Tabla comparativa</h3>
-  <table aria-label="Comparativa proveedores">
-    <thead>
-      <tr><th>Proveedor</th><th>Fortalezas</th><th>Debilidades</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>AWS</td><td>Amplio catálogo, madurez, ecosistema.</td><td>Curva de aprendizaje, modelo de precios complejo.</td></tr>
-      <tr><td>Google Cloud</td><td>Integración con datos y ML, networking.</td><td>Menor cuota de mercado en ciertos servicios.</td></tr>
-      <tr><td>Azure</td><td>Integración con Microsoft, híbrido.</td><td>Costos y complejidad de licenciamiento.</td></tr>
-    </tbody>
-  </table>
-  <h3>Beneficios y oportunidades futuras</h3>
-  <ul>
-    <li>Edge computing y despliegues multi-cloud.</li>
-    <li>Mejora en servicios gestionados para IA y ML.</li>
-    <li>Programas de sostenibilidad y optimización de costos.</li>
-  </ul>
+  <h3>Consejos rápidos</h3>
+  <ol>
+    <li>Usa el template como base y no recodifiques todo.</li>
+    <li>Si no puedes publicar en la nube, sube el ZIP a la plataforma del curso.</li>
+    <li>Comenta en el reporte sobre la necesidad de tarjeta de crédito y garantías.</li>
+  </ol>
 </section>
