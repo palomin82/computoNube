@@ -4,54 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Práctica: Análisis de Proveedores Cloud</title>
-  <meta name="description" content="Plantilla para práctica: HTML5 + CSS + análisis de proveedores de nube">
-  <style>
-    :root{
-      --bg:#f7f9fc;
-      --card:#ffffff;
-      --accent:#0b74de;
-      --muted:#6b7280;
-      --glass: rgba(255,255,255,0.6);
-      --radius:12px;
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:linear-gradient(180deg,var(--bg),#eef3fb);color:#0f1724;line-height:1.45}
-    .container{max-width:980px;margin:28px auto;padding:20px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .title{display:flex;gap:12px;align-items:center}
-    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6ec1ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
-    h1{margin:0;font-size:1.4rem}
-    p.lead{margin:6px 0 0;color:var(--muted);font-size:0.95rem}
-
-    .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(11,116,222,0.06);margin-top:18px}
-
-    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
-    main .card h2{margin-top:0}
-
-    table{width:100%;border-collapse:collapse;margin-top:12px}
-    th,td{padding:10px 8px;border-bottom:1px solid #eef2f7;text-align:left;font-size:0.95rem}
-    th{background:#fbfdff}
-
-    @media(max-width:900px){.grid{grid-template-columns:1fr}}
-
-    .controls{display:flex;gap:8px;flex-wrap:wrap}
-    button{background:var(--accent);color:white;border:0;padding:8px 12px;border-radius:10px;cursor:pointer}
-    button.ghost{background:transparent;color:var(--accent);border:1px solid rgba(11,116,222,0.12)}
-
-    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:0.9rem}
-
-    .muted{color:var(--muted)}
-    .note{font-size:0.9rem;color:var(--muted);margin-top:8px}
-
-    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,12,22,0.35)}
-    .modal .box{background:var(--card);padding:18px;border-radius:12px;max-width:520px;width:92%}
-    .show{display:flex}
-
-    .form-row{display:flex;gap:8px;margin-top:8px}
-    input[type=text]{flex:1;padding:8px;border-radius:8px;border:1px solid #e6eef9}
-    small.tip{display:block;color:var(--muted);margin-top:6px}
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="container">
@@ -63,153 +16,26 @@
           <p class="lead">Usa esta plantilla para la entrega. Incluye sección técnica y análisis crítico.</p>
         </div>
       </div>
-      <div class="controls">
-        <button id="previewBtn" class="ghost">Vista previa</button>
-        <button id="publishBtn">Marcar como publicado</button>
-      </div>
+
+      <nav class="menu">
+        <button id="menuBtn">Secciones ▼</button>
+        <ul id="dropdown" class="dropdown hidden">
+          <li><a href="sections/instrucciones.html" target="contentFrame">Instrucciones</a></li>
+          <li><a href="sections/contenido.html" target="contentFrame">Contenido</a></li>
+          <li><a href="sections/estudiante.html" target="contentFrame">Estudiante</a></li>
+          <li><a href="sections/checklist.html" target="contentFrame">Checklist</a></li>
+          <li><a href="sections/consejos.html" target="contentFrame">Consejos</a></li>
+          <li><a href="sections/footer.html" target="contentFrame">Footer</a></li>
+        </ul>
+      </nav>
     </header>
 
-    <div class="grid">
-      <main>
-        <section class="card">
-          <h2>Instrucciones rápidas</h2>
-          <ol>
-            <li>Personaliza el <strong>título</strong> y la <strong>sección de virtualización</strong>.</li>
-            <li>Rellena la tabla comparativa con fortalezas/debilidades y beneficios.</li>
-            <li>Sube este proyecto a un repositorio (GitHub) y publica con GitHub Pages / Netlify / Vercel.</li>
-            <li>En la entrega incluye la URL pública y un reporte de 1 cuartilla.</li>
-          </ol>
-          <p class="note">Tiempo sugerido en clase: 30 min para editar, 30 min publicar, 60 min análisis y exposición.</p>
-        </section>
-
-        <section class="card" id="contentSection">
-          <h2>Contenido del proyecto</h2>
-          <p class="muted">Edita los textos debajo para ajustar a tu trabajo.</p>
-
-          <h3>Resumen</h3>
-          <p id="summary">Breve descripción: Esta página muestra un análisis comparativo básico entre proveedores de nube y una explicación sobre virtualización.</p>
-
-          <h3>Virtualización (texto de ejemplo)</h3>
-          <p id="virtualization">La virtualización permite ejecutar múltiples entornos aislados sobre un único hardware físico mediante hipervisores o contenedores. En servicios cloud, la virtualización es fundamental para la escalabilidad y aislamiento de recursos.</p>
-
-          <h3>Tabla comparativa</h3>
-          <table aria-label="Comparativa proveedores">
-            <thead>
-              <tr><th>Proveedor</th><th>Fortalezas</th><th>Debilidades</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>AWS</td>
-                <td>Amplio catálogo, madurez, ecosistema.</td>
-                <td>Curva de aprendizaje, modelo de precios complejo.</td>
-              </tr>
-              <tr>
-                <td>Google Cloud</td>
-                <td>Integración con datos y ML, networking.</td>
-                <td>Menor cuota de mercado en ciertos servicios.</td>
-              </tr>
-              <tr>
-                <td>Azure</td>
-                <td>Integración con Microsoft, híbrido.</td>
-                <td>Costos y complejidad de licenciamiento.</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h3>Beneficios y oportunidades futuras</h3>
-          <ul>
-            <li>Edge computing y despliegues multi-cloud.</li>
-            <li>Mejora en servicios gestionados para IA y ML.</li>
-            <li>Programas de sostenibilidad y optimización de costos.</li>
-          </ul>
-
-          <h3>Notas del estudiante</h3>
-          <textarea id="studentNote" style="width:100%;min-height:84px;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #e6eef9" placeholder="Escribe aquí tus observaciones..."></textarea>
-
-        </section>
-      </main>
-
-      <aside>
-        <div class="card">
-          <h3>Datos del estudiante</h3>
-          <p class="muted">Nombre, Matrícula y grupo</p>
-          <div class="form-row" style="margin-top:10px">
-            <input type="text" id="studentName" placeholder="Nombre completo">
-          </div>
-          <div class="form-row">
-            <input type="text" id="studentId" placeholder="Matrícula / ID">
-          </div>
-
-          <div style="margin-top:12px">
-            <small class="tip">Al publicar, pega la URL pública y presiona "Marcar como publicado" para generar un enlace falso de entrega (útil en prácticas locales).</small>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h3>Checklist de entrega</h3>
-          <ul>
-            <li>URL pública</li>
-            <li>Reporte (1 cuartilla)</li>
-            <li>Tabla comparativa completa</li>
-          </ul>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h3>Consejos rápidos</h3>
-          <ol>
-            <li>Usa el template como base y no recodifiques todo.</li>
-            <li>Si no puedes publicar en la nube, sube el ZIP a la plataforma del curso.</li>
-            <li>Comenta en el reporte sobre la necesidad de tarjeta de crédito y garantías.</li>
-          </ol>
-        </div>
-      </aside>
-    </div>
-
-    <footer>
-      <small>Plantilla generada para la asignatura — adapta libremente.</small>
-    </footer>
+    <!-- Área dinámica -->
+    <main>
+      <iframe name="contentFrame" src="sections/instrucciones.html"></iframe>
+    </main>
   </div>
 
-  <div id="modal" class="modal" role="dialog" aria-hidden="true">
-    <div class="box">
-      <h3>Confirmación de publicación</h3>
-      <p id="pubText">Marca como publicado para generar la URL de entrega.</p>
-      <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">
-        <button id="closeModal" class="ghost">Cancelar</button>
-        <button id="confirmPublish">Confirmar</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const previewBtn = document.getElementById('previewBtn');
-    const publishBtn = document.getElementById('publishBtn');
-    const modal = document.getElementById('modal');
-    const closeModal = document.getElementById('closeModal');
-    const confirmPublish = document.getElementById('confirmPublish');
-    const pubText = document.getElementById('pubText');
-
-    previewBtn.addEventListener('click', ()=>{
-      document.getElementById('summary').scrollIntoView({behavior:'smooth'});
-      previewBtn.classList.add('ghost');
-    });
-
-    publishBtn.addEventListener('click', ()=>{
-      modal.classList.add('show');
-      modal.setAttribute('aria-hidden','false');
-    });
-    closeModal.addEventListener('click', ()=>{modal.classList.remove('show');modal.setAttribute('aria-hidden','true')});
-
-    confirmPublish.addEventListener('click', ()=>{
-      const name = document.getElementById('studentName').value || 'estudiante';
-      const id = document.getElementById('studentId').value || '0000';
-      const fakeUrl = `https://palomin82.github.io/computoNube/`;
-      pubText.innerHTML = `¡Publicado! URL de entrega (simulada): <br><a href="${fakeUrl}" target="_blank">${fakeUrl}</a>`;
-      confirmPublish.style.display='none';
-      closeModal.textContent='Cerrar';
-    });
-
-    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') { modal.classList.remove('show'); modal.setAttribute('aria-hidden','true') } });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
